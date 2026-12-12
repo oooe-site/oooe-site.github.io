@@ -912,4 +912,27 @@ document.addEventListener('click', e => {
 route();
 </script>
 
+
+<!-- Visitor counts: https://oooe.goatcounter.com (no cookies). -->
+<script>
+  window.goatcounter = { no_onload: true };
+  (function () {
+    var last = null;
+    function view() {
+      if (!window.goatcounter || !window.goatcounter.count) return;
+      var h = (location.hash || '#home').slice(1).split('/')[0] || 'home';
+      var path = '/' + decodeURIComponent(h);
+      if (path === last) return;
+      last = path;
+      window.goatcounter.count({ path: path });
+    }
+    window.addEventListener('hashchange', view);
+    var tries = 0;
+    (function first() {  // wait for count.js to arrive, then count the landing page
+      if (window.goatcounter && window.goatcounter.count) view();
+      else if (tries++ < 50) setTimeout(first, 200);
+    })();
+  })();
+</script>
+<script data-goatcounter="https://oooe.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </html>
