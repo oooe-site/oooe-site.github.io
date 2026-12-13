@@ -39,6 +39,7 @@ a{color:inherit}
 .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--faint)}
 .label{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 h1{font-family:var(--serif);font-size:clamp(34px,4.8vw,58px);line-height:1.06;font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.intro .byline{display:block;margin-top:14px;font-size:15px;color:var(--faint)}.intro .byline a,.about dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}.intro .byline a:hover,.about dd a:hover{color:var(--ink,#000)}
 .intro{font-size:clamp(17px,1.7vw,21px);line-height:1.55;color:var(--body);max-width:46ch;margin:0}
 /* landing */
 .hero{padding-block:48px 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 56px;align-items:center}
@@ -430,7 +431,7 @@ function home(){
   view.innerHTML = `
   <section class="hero">
     <h1>Online Outline of Organizational Economics</h1>
-    <p class="intro">We are developing a map of research in organizational economics, organized into eight modules that pair theory with empirical work.</p>
+    <p class="intro">We are developing a map of research in organizational economics, organized into eight modules that pair theory with empirical work.<span class="byline"><a href="https://charlesangelucci.github.io/" target="_blank" rel="noopener">Charles Angelucci</a> and <a href="https://web.mit.edu/rgibbons/www/" target="_blank" rel="noopener">Robert Gibbons</a></span></p>
     <div class="stats">${STATS.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
   </section>
   <div class="cards">${DATA.map(m => {
@@ -446,7 +447,7 @@ function home(){
   <section class="about">
     <h2>About this outline</h2>
     <dl>
-      <dt>Who we are</dt><dd>Thus far, this outline has been developed by Charles Angelucci and Robert Gibbons. We intend to recruit inputs from many people in several roles: contributors, coordinators, and curators.</dd>
+      <dt>Who we are</dt><dd>Thus far, this outline has been developed by <a href="https://charlesangelucci.github.io/" target="_blank" rel="noopener">Charles Angelucci</a> and <a href="https://web.mit.edu/rgibbons/www/" target="_blank" rel="noopener">Robert Gibbons</a>. We intend to recruit inputs from many people in several roles: contributors, coordinators, and curators.</dd>
       <dt>For whom</dt><dd>We imagine several possible kinds of users, and we are eager to hear what each might find useful: PhD students deciding whether to work in OE, faculty assembling lectures or a reading list, researchers exploring a literature that is new to them, or others.</dd>
       <dt>How it has been developed thus far</dt><dd>We used AI to survey the main journals for economics papers on organizations (AER, QJE, JPE, Econometrica, RES, the AEJs, Management Science, JLEO, JLE, RESTAT and others) during 1990–2026, keeping papers with a substantial organizational component. We assigned papers to modules and topics ourselves.</dd>
       <dt>What is missing</dt><dd>Our process thus far has excluded books in economics, as well as all work in political science, sociology, organizational behavior, strategy and other fields that study organizations. These are significant gaps!</dd>
