@@ -401,9 +401,9 @@ function matrixTable(){
   const max = Math.max(...FORDER.flatMap(f => DATA.map(m => val(f, m))), 1e-9);
   const fmt = v => share ? Math.round(100 * v) + '%' : String(v);
   const cell = (f, m) => {
-    const v = val(f, m), n = FCOUNT[f][m.id].size, a = v / max;
+    const v = val(f, m), n = FCOUNT[f][m.id].size, sc = share ? 100 : 1, a = Math.log1p(sc * v) / Math.log1p(sc * max);
     const tip = `${FIELDS[f][1]} × Module ${m.id}: ${n} paper${n === 1 ? '' : 's'}${share ? `, ${Math.round(100 * v)}% of the module's empirics` : ''}`;
-    return n ? `<td><a class="mx" href="#mod-${m.id}" data-ff="${f}" style="--a:${Math.round(10 + 70 * a)}%"${a > .55 ? ' data-hi' : ''} title="${esc(tip)}" aria-label="${esc(tip)}">${fmt(v)}</a></td>`
+    return n ? `<td><a class="mx" href="#mod-${m.id}" data-ff="${f}" style="--a:${Math.round(10 + 70 * a)}%"${a > .75 ? ' data-hi' : ''} title="${esc(tip)}" aria-label="${esc(tip)}">${fmt(v)}</a></td>`
              : `<td><span class="mx0" title="${esc(FIELDS[f][1])} × Module ${m.id}: none yet">·</span></td>`;
   };
   const tot = f => share ? Math.round(100 * fAll(f).size / ALLEMP.size) + '%' : fAll(f).size;
